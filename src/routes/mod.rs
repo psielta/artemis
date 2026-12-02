@@ -1,3 +1,10 @@
+pub mod admin;
 pub mod api;
+pub mod catalog;
 pub mod channels;
+pub mod dashboard;
+pub mod finance;
+pub mod inventory;
+pub mod pos;
+pub mod purchasing;
 pub mod web;

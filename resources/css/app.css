@@ -8,7 +8,70 @@
 
 @theme {
     --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Instrument Sans', ui-sans-serif, system-ui, -apple-system, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-serif: 'Instrument Serif', ui-serif, Georgia, serif;
+
+    --color-artemis-50: #ecfdf5;
+    --color-artemis-100: #d1fae5;
+    --color-artemis-200: #a7f3d0;
+    --color-artemis-300: #6ee7b7;
+    --color-artemis-400: #34d399;
+    --color-artemis-500: #10b981;
+    --color-artemis-600: #059669;
+    --color-artemis-700: #047857;
+    --color-artemis-800: #065f46;
+    --color-artemis-900: #064e3b;
+}
+
+@layer base {
+    body {
+        font-family: var(--font-sans);
+        background-color: var(--color-slate-50);
+        color: var(--color-slate-900);
+    }
+
+    table {
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+.receipt-80mm {
+    width: 80mm;
+    max-width: 100%;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 11px;
+    line-height: 1.35;
+    color: #000000;
+    background: #ffffff;
+}
+
+@media print {
+    @page {
+        size: 80mm auto;
+        margin: 0;
+    }
+
+    html,
+    body {
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .receipt-80mm {
+        width: 80mm !important;
+        margin: 0 !important;
+        padding: 4mm !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
 }
