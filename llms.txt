@@ -1,0 +1,37 @@
+# Artemis ERP + PDV
+
+> Full-stack retail ERP & Point of Sale (PDV) built with Laravel for Rust (`laravel-rust 0.1.4`), Inertia v3, React 19, TypeScript 5.9, Tailwind CSS v4, Vite Plus, and SQLite (SQLite + PostgreSQL portable). Zero-float integer accounting (`i64` `_cents`/`_milli`/`_bps`, `i128` half-up rounding), atomic inventory ledger, 4-role RBAC, 80mm thermal receipt printing, weighted-average purchasing cost, cash flow, and managerial DRE.
+
+## Primary Entrypoints
+
+- [AGENTS.md](AGENTS.md): Authoritative AI coding agent instructions, repo map, non-negotiable invariants, verified `laravel-rust 0.1.4` / Tailwind v4 gotchas, and verification gate.
+- [CLAUDE.md](CLAUDE.md): Compact Claude Code entrypoint importing `AGENTS.md` and pointing to `docs/ai/*` and `.agents/skills/`.
+- [README.md](README.md): Project overview, features, screenshots, architecture diagram, demo accounts, and quick-start instructions.
+
+## AI Agent Reference Guides (`docs/ai/`)
+
+- [docs/ai/README.md](docs/ai/README.md): Agent onboarding hub with task-specific reading order and repository quick facts.
+- [docs/ai/ARCHITECTURE.md](docs/ai/ARCHITECTURE.md): Request lifecycle, middleware stack, all 72 ERP+PDV routes (76 `laravel route:list` rows), Inertia shared props, and page component map.
+- [docs/ai/DOMAIN_INVARIANTS.md](docs/ai/DOMAIN_INVARIANTS.md): Accounting, PDV, cash register, inventory, purchasing (weighted average cost), finance, and DRE formulas, state machines, idempotency locks, and 4-role RBAC matrix.
+- [docs/ai/SCHEMA_AND_SEAMS.md](docs/ai/SCHEMA_AND_SEAMS.md): All 18 domain database tables with CHECK constraints and indexes, all 14 `#[derive(Enum)]` types, and exact Rust API signatures in `src/domain/`.
+- [docs/ai/FRONTEND_AND_PDV.md](docs/ai/FRONTEND_AND_PDV.md): Inertia v3 + React 19 + Tailwind v4 conventions, `AppLayout`, `components/ui/*` contracts, `lib/format.ts`, PDV keyboard shortcuts, CSRF JSON `fetch` helper, and 80mm `@media print` receipt CSS.
+- [docs/ai/TESTING_AND_WORKFLOW.md](docs/ai/TESTING_AND_WORKFLOW.md): `#[laravel::test]` patterns, `UserFactory` helpers, demo seed idempotency, Playwright Chromium E2E checklist, and playbook for adding a new ERP module.
+
+## Built-in Laravel for Rust Skills (`.agents/skills/`)
+
+- [.agents/skills/writing-laravel-rust-apps/SKILL.md](.agents/skills/writing-laravel-rust-apps/SKILL.md): Framework docs lookup (`scripts/docs-path.sh`), app layout, resource handlers, and idiomatic Rust style.
+- [.agents/skills/database-and-models/SKILL.md](.agents/skills/database-and-models/SKILL.md): Models, typed queries, relationships, forward-only migrations, schema builder, and factories.
+- [.agents/skills/validation-and-input/SKILL.md](.agents/skills/validation-and-input/SKILL.md): `#[laravel::input]`, `#[laravel::query]`, `Valid<T>` / `ValidRequest<T>`, and custom rules.
+- [.agents/skills/auth-and-authorization/SKILL.md](.agents/skills/auth-and-authorization/SKILL.md): Session auth, auth pages, `#[policy]`, and authorization checks.
+- [.agents/skills/inertia-frontend/SKILL.md](.agents/skills/inertia-frontend/SKILL.md): Inertia v3, React, TypeScript, shared props, Tailwind v4, and Vite Plus.
+- [.agents/skills/queues-and-workflows/SKILL.md](.agents/skills/queues-and-workflows/SKILL.md): Queued jobs, durable workflows, events, listeners, and scheduled tasks.
+- [.agents/skills/testing-laravel-rust-apps/SKILL.md](.agents/skills/testing-laravel-rust-apps/SKILL.md): HTTP feature tests, `refresh_database()`, subsystem fakes, and direct job/action tests.
+
+## Core Source Entrypoints
+
+- [src/app.rs](src/app.rs): Application configuration (`Application::configure()`).
+- [src/domain/mod.rs](src/domain/mod.rs): Shared domain seams (`money`, `rbac`, `codes`, `settings`, `ledger`).
+- [src/models/mod.rs](src/models/mod.rs): All 18 database models, 14 enums, policies, and `UserFactory`.
+- [src/routes/web.rs](src/routes/web.rs): Root web router mounting all domain route modules.
+- [resources/js/layouts/AppLayout.tsx](resources/js/layouts/AppLayout.tsx): Main Inertia React application shell.
+- [resources/js/types/erp.ts](resources/js/types/erp.ts): Shared TypeScript domain interfaces and `SharedPageProps`.
