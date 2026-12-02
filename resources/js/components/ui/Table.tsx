@@ -52,7 +52,7 @@ export interface TableCellProps extends TdHTMLAttributes<HTMLTableCellElement> {
 export function TableCell({ numeric = false, className = '', children, ...props }: TableCellProps) {
     return (
         <td
-            className={`px-4 py-3 text-slate-700 ${numeric ? 'text-right tabular-nums' : 'text-left'} ${className}`}
+            className={`px-4 py-3 text-slate-700 ${numeric ? 'text-right tabular-nums whitespace-nowrap' : 'text-left'} ${className}`}
             {...props}
         >
             {children}
